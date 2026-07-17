@@ -8,18 +8,17 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { apiClient, demoMessage, isDemoMode } from "@/lib/api-client";
-import type { Member, MemberRole, MemberStatus } from "@/lib/types";
+import type { Member, MemberStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export default function MembersPage() {
   const [members, setMembers] = useState<Member[]>([]);
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<"all" | MemberStatus>("all");
-  const [role, setRole] = useState<"all" | MemberRole>("all");
   const [loading, setLoading] = useState(true);
   const [demo, setDemo] = useState(false);
 
-  const query = useMemo(() => ({ search, status, role }), [search, status, role]);
+  const query = useMemo(() => ({ search, status }), [search, status]);
 
   useEffect(() => {
     apiClient.listMembers(query).then((response) => {
@@ -29,7 +28,7 @@ export default function MembersPage() {
     });
   }, [query]);
 
-  async function deactivate(id: number) {
+  async function deactivate(id: string) {
     await apiClient.deactivateMember(id);
     const response = await apiClient.listMembers(query);
     setMembers(response.data);
@@ -53,7 +52,7 @@ export default function MembersPage() {
       {demo ? <div className="rounded-md border border-[#c9973a]/35 bg-[#c9973a]/10 p-3 text-sm text-[#e8c777]">{demoMessage()}</div> : null}
 
       <Card className="p-4">
-        <div className="grid gap-3 lg:grid-cols-[1fr_170px_170px]">
+        <div className="grid gap-3 lg:grid-cols-[1fr_170px]">
           <label className="grid gap-2 text-sm font-medium text-[#9b9b92]">
             Cari
             <div className="relative">
@@ -67,14 +66,6 @@ export default function MembersPage() {
               <option value="all">Semua</option>
               <option value="active">Active</option>
               <option value="inactive">Inactive</option>
-            </Select>
-          </label>
-          <label className="grid gap-2 text-sm font-medium text-[#9b9b92]">
-            Role
-            <Select value={role} onChange={(event) => setRole(event.target.value as typeof role)}>
-              <option value="all">Semua</option>
-              <option value="admin">Admin</option>
-              <option value="member">Member</option>
             </Select>
           </label>
         </div>

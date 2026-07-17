@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
-import type { Member, MemberInput, MemberRole, MemberStatus } from "@/lib/types";
+import type { Member, MemberInput, MemberStatus } from "@/lib/types";
 
 const initialInput: MemberInput = {
   name: "",
@@ -74,14 +74,9 @@ export function MemberForm({
             No HP/WA
             <Input value={input.phone_number} onChange={(event) => setInput({ ...input, phone_number: event.target.value })} />
           </label>
-          <div className="grid grid-cols-2 gap-3">
-            <label className="grid gap-2 text-sm font-bold text-[#9a9caa]">
-              Role
-              <Select value={input.role} onChange={(event) => setInput({ ...input, role: event.target.value as MemberRole })}>
-                <option value="member">Member</option>
-                <option value="admin">Admin</option>
-              </Select>
-            </label>
+          <div className="grid gap-2">
+            <span className="text-sm font-bold text-[#9a9caa]">Role</span>
+            <div className="flex min-h-10 items-center rounded-md border border-white/10 bg-white/[0.03] px-3 text-sm text-[#ece9df]">Customer</div>
             <label className="grid gap-2 text-sm font-bold text-[#9a9caa]">
               Status
               <Select value={input.status} onChange={(event) => setInput({ ...input, status: event.target.value as MemberStatus })}>

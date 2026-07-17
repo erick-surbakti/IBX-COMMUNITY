@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 export default function MemberDetailPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
-  const id = Number(params.id);
+  const id = params.id;
   const [member, setMember] = useState<Member | null>(null);
   const [demo, setDemo] = useState(false);
 

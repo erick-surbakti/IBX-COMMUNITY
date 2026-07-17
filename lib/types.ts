@@ -2,7 +2,7 @@ export type MemberRole = "admin" | "member";
 export type MemberStatus = "active" | "inactive";
 
 export type Member = {
-  id: number;
+  id: string;
   name: string;
   email: string;
   phone_number: string;

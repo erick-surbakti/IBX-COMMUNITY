@@ -4,7 +4,7 @@ import { getToken, setToken } from "./auth";
 import { seedMembers } from "./seed-demo";
 import type { ApiResponse, Member, MemberInput, MemberQuery } from "./types";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8080";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "/api";
 
 let demoMode = false;
 let demoMembers: Member[] = [...seedMembers];
@@ -99,7 +99,7 @@ export const apiClient = {
     }
   },
 
-  async getMember(id: number) {
+  async getMember(id: string) {
     try {
       return await request<Member>(`/v1/admin/members/${id}`);
     } catch {
@@ -120,7 +120,7 @@ export const apiClient = {
       enableDemoMode();
       const member: Member = {
         ...input,
-        id: Math.max(0, ...demoMembers.map((item) => item.id)) + 1,
+        id: String(Math.max(0, ...demoMembers.map((item) => Number(item.id))) + 1),
         joined_at: new Date().toISOString()
       };
       demoMembers = [member, ...demoMembers];
@@ -128,7 +128,7 @@ export const apiClient = {
     }
   },
 
-  async updateMember(id: number, input: MemberInput) {
+  async updateMember(id: string, input: MemberInput) {
     try {
       return await request<Member>(`/v1/admin/members/${id}`, {
         method: "PATCH",
@@ -144,7 +144,7 @@ export const apiClient = {
     }
   },
 
-  async deactivateMember(id: number) {
+  async deactivateMember(id: string) {
     try {
       return await request<Member>(`/v1/admin/members/${id}`, {
         method: "DELETE"

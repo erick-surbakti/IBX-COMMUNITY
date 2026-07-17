@@ -12,7 +12,7 @@ export function MemberTicket({
   onDeactivate
 }: {
   member: Member;
-  onDeactivate?: (id: number) => void;
+  onDeactivate?: (id: string) => void;
 }) {
   return (
     <article className="relative overflow-hidden rounded-md border border-white/10 bg-[#1b1d24]/76 transition hover:border-[#c9973a]/30 hover:bg-[#1f2129]">
